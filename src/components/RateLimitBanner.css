@@ -1,51 +1,10 @@
-/* RateLimitBanner.css — Styles for quota tracking, stale warnings, and simulation */
+/* RateLimitBanner.css — Styles for quota bar and token modal */
 
 .rate-limit-wrapper {
   margin-bottom: 1.25rem;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-}
-
-/* Stale cache alert */
-.stale-cache-alert {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.9rem 1.25rem;
-  border-radius: var(--border-radius-sm);
-  background: rgba(210, 153, 34, 0.12);
-  border: 1px solid var(--warning-color);
-  color: var(--text-primary);
-  font-size: 0.88rem;
-  flex-wrap: wrap;
-}
-
-.alert-content {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex: 1;
-  min-width: 260px;
-}
-
-.alert-icon {
-  font-size: 1.4rem;
-  flex-shrink: 0;
-}
-
-.reset-hint {
-  color: var(--text-secondary);
-  font-size: 0.82rem;
-  margin-left: 4px;
-}
-
-.alert-refresh-btn {
-  padding: 0.35rem 0.9rem !important;
-  font-size: 0.8rem !important;
-  border-radius: 50px !important;
-  white-space: nowrap;
 }
 
 /* Quota bar */
@@ -134,7 +93,20 @@
   color: var(--accent-primary);
 }
 
-/* Sim toggle pill */
+.quota-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.alert-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Sim & Token toggle pills */
 .sim-toggle-pill {
   background: var(--input-bg);
   border: 1px solid var(--glass-border);
@@ -157,6 +129,37 @@
   border-color: var(--error-color);
   color: var(--error-color);
   font-weight: 600;
+}
+
+.sim-toggle-pill.token-active {
+  background: rgba(63, 185, 80, 0.15);
+  border-color: var(--success-color);
+  color: var(--success-color);
+  font-weight: 600;
+}
+
+.token-form-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.token-input {
+  flex: 1;
+  min-width: 220px;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--text-primary);
+  padding: 0.45rem 0.85rem;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-family: inherit;
+  outline: none;
+}
+
+.token-input:focus {
+  border-color: var(--accent-primary);
 }
 
 /* Sim modal card */

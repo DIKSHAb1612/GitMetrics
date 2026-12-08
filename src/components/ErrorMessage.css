@@ -6,13 +6,15 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 3rem 2rem;
+  padding: 2.5rem 2rem;
   gap: 0.75rem;
+  max-width: 620px;
+  margin: 0 auto;
 }
 
 .error-icon {
   font-size: 3.5rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
   animation: fadeInUp 0.4s ease forwards;
 }
 
@@ -26,9 +28,41 @@
 .error-message {
   font-size: 0.92rem;
   color: var(--text-secondary);
-  max-width: 380px;
+  max-width: 480px;
   line-height: 1.6;
   animation: fadeInUp 0.4s ease 0.2s both;
+}
+
+.error-reset-hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.error-sample-recovery {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.error-sample-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.error-sample-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.error-sample-btn {
+  padding: 0.38rem 0.9rem !important;
+  font-size: 0.82rem !important;
+  border-radius: 50px !important;
 }
 
 .error-retry-btn {
@@ -41,4 +75,3 @@
   border-radius: 50px;
   animation: fadeInUp 0.4s ease 0.3s both;
 }
-

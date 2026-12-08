@@ -1,109 +1,71 @@
-// RateLimitBanner.jsx — Displays current GitHub API quota status, reset time countdown,
-// stale-data warnings, and simulation toggle for development/viva testing.
+// RateLimitBanner.jsx — Compact API quota bar, data source indicator, and optional token box
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useGithub } from '../context/GithubContext';
+import { useToast } from '../context/ToastContext';
 import './RateLimitBanner.css';
 
 function RateLimitBanner() {
   const {
     rateLimit,
-    isStale,
-    isFromCache,
+    dataSource,
     cacheTimestamp,
-    isSimulatedRateLimit,
-    toggleRateLimitSimulation,
+    hasToken,
+    saveGithubToken,
+    removeGithubToken,
     refreshCurrentUser,
     loading,
     user,
   } = useGithub();
 
-  const [timeRemaining, setTimeRemaining] = useState('');
-  const [showSimModal, setShowSimModal] = useState(false);
+  const { addToast } = useToast();
+  const [showTokenBox, setShowTokenBox] = useState(false);
+  const [tokenInput, setTokenInput] = useState('');
+  const [saving, setSaving] = useState(false);
 
-  // Update live countdown to reset time
-  useEffect(() => {
-    if (!rateLimit?.reset) return;
+  const defaultLimit = hasToken ? 5000 : 60;
+  const remaining = rateLimit?.remaining ?? defaultLimit;
+  const limit = rateLimit?.limit || defaultLimit;
+  const isExhausted = Boolean(rateLimit?.isExhausted);
 
-    function updateCountdown() {
-      const now = Math.floor(Date.now() / 1000);
-      const diff = Math.max(0, rateLimit.reset - now);
-      if (diff <= 0) {
-        setTimeRemaining('Resetting now...');
-      } else {
-        const mins = Math.floor(diff / 60);
-        const secs = diff % 60;
-        setTimeRemaining(`${mins}m ${secs < 10 ? '0' : ''}${secs}s`);
-      }
+  const sourceLabels = {
+    cache: `⚡ Cached ${cacheTimestamp ? new Date(cacheTimestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''}`,
+    backup: '🔄 Live Backup API',
+    offline: '📦 Offline Snapshot',
+  };
+
+  async function handleSaveToken(e) {
+    e.preventDefault();
+    if (!tokenInput.trim()) return addToast('Please paste a GitHub token.', 'warning');
+    setSaving(true);
+    try {
+      const info = await saveGithubToken(tokenInput);
+      setTokenInput('');
+      setShowTokenBox(false);
+      addToast(info?.limit ? `Token active (${info.remaining}/${info.limit} req/hr)` : 'Token saved!', 'success');
+    } catch {
+      addToast('Invalid or expired GitHub token.', 'error');
+    } finally {
+      setSaving(false);
     }
-
-    updateCountdown();
-    const interval = setInterval(updateCountdown, 1000);
-    return () => clearInterval(interval);
-  }, [rateLimit]);
-
-  // Format cache time
-  function formatCacheTime(ts) {
-    if (!ts) return 'recently';
-    return new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   }
-
-  const remaining = rateLimit?.remaining !== null && rateLimit?.remaining !== undefined
-    ? rateLimit.remaining
-    : 60;
-  const limit = rateLimit?.limit || 60;
-  const isExhausted = remaining === 0 || rateLimit?.isExhausted;
 
   return (
     <div className="rate-limit-wrapper">
-      {/* Stale Cache Warning Banner */}
-      {isStale && (
-        <div className="stale-cache-alert glass-card fade-in" role="alert">
-          <div className="alert-content">
-            <span className="alert-icon">⚠️</span>
-            <div>
-              <strong>Stale Data Fallback Active:</strong> GitHub API rate limit is currently
-              reached or network is throttled. Displaying cached metrics saved at{' '}
-              {formatCacheTime(cacheTimestamp)}.
-              {rateLimit?.resetDate && (
-                <span className="reset-hint"> Quota resets at {rateLimit.resetDate} ({timeRemaining}).</span>
-              )}
-            </div>
-          </div>
-          <button
-            type="button"
-            className="btn-secondary alert-refresh-btn"
-            onClick={refreshCurrentUser}
-            disabled={loading || (isExhausted && !isSimulatedRateLimit)}
-            title={isExhausted ? `Quota exhausted. Please wait ${timeRemaining}` : 'Fetch fresh data'}
-          >
-            🔄 Try Fresh Fetch
-          </button>
-        </div>
-      )}
-
-      {/* Subtle Cache & Quota Status Bar */}
       <div className="quota-bar glass-card">
         <div className="quota-left">
-          <div className="quota-indicator" title="GitHub unauthenticated API rate quota">
-            <span className={`quota-dot ${isExhausted ? 'dot-danger' : remaining < 15 ? 'dot-warning' : 'dot-good'}`} />
-            <span className="quota-label">API Quota:</span>
-            <strong className="quota-numbers">{remaining}/{limit} remaining</strong>
-            {rateLimit?.resetDate && (
-              <span className="quota-reset">(resets {rateLimit.resetDate})</span>
-            )}
+          <div className="quota-indicator">
+            <span className={`quota-dot ${isExhausted || remaining < 15 ? 'dot-warning' : 'dot-good'}`} />
+            <span className="quota-label">{hasToken ? 'Auth Quota:' : 'API Quota:'}</span>
+            <strong className="quota-numbers">{remaining.toLocaleString()}/{limit.toLocaleString()}</strong>
+            {isExhausted && !hasToken && <span className="quota-reset">(Backup API Ready)</span>}
+            {!isExhausted && rateLimit?.resetDate && <span className="quota-reset">(resets {rateLimit.resetDate})</span>}
           </div>
 
-          {isFromCache && !isStale && user && (
-            <div className="cached-badge" title="Data loaded from memory/sessionStorage cache">
-              <span>⚡ Cached at {formatCacheTime(cacheTimestamp)}</span>
-              <button
-                type="button"
-                className="cache-refresh-btn"
-                onClick={refreshCurrentUser}
-                disabled={loading}
-                title="Bypass cache and fetch fresh data from GitHub"
-              >
+          {user && sourceLabels[dataSource] && (
+            <div className="cached-badge">
+              <span>{sourceLabels[dataSource]}</span>
+              <button type="button" className="cache-refresh-btn" onClick={refreshCurrentUser} disabled={loading}>
                 🔄 Refresh
               </button>
             </div>
@@ -111,61 +73,47 @@ function RateLimitBanner() {
         </div>
 
         <div className="quota-right">
-          {/* Safe Simulation Toggle Button for Viva/Exam */}
           <button
             type="button"
-            className={`sim-toggle-pill ${isSimulatedRateLimit ? 'sim-active' : ''}`}
-            onClick={() => setShowSimModal(!showSimModal)}
-            title="Simulate rate limit safely for testing"
+            className={`sim-toggle-pill ${hasToken ? 'token-active' : ''}`}
+            onClick={() => setShowTokenBox((p) => !p)}
           >
-            {isSimulatedRateLimit ? '🧪 Rate Limit Sim: ON' : '⚙️ Rate Limit Test'}
+            {hasToken ? '🔑 Token Active (5,000/hr)' : '🔑 Add Token (5,000/hr)'}
           </button>
         </div>
       </div>
 
-      {/* Dev Simulation Modal */}
-      {showSimModal && (
+      {showTokenBox && (
         <div className="sim-modal-card glass-card fade-in">
           <div className="sim-modal-header">
-            <h4>🧪 Rate-Limit Test Simulator</h4>
-            <button
-              type="button"
-              className="sim-modal-close"
-              onClick={() => setShowSimModal(false)}
-            >
-              ✕
-            </button>
+            <h4>🔑 Optional GitHub Token (5,000 req/hr)</h4>
+            <button type="button" className="sim-modal-close" onClick={() => setShowTokenBox(false)}>✕</button>
           </div>
           <p className="sim-modal-text">
-            For college evaluations, safely simulate GitHub's 403 HTTP Rate Limit (60 req/hr)
-            without exhausting your real IP quota. Tests how GitMetrics falls back to cached
-            data, displays quota countdowns, and disables redundant requests.
+            Saved only in your browser&apos;s <code>localStorage</code>. Optional — Backup API already works automatically at 0/60.
           </p>
-          <div className="sim-modal-actions">
-            {!isSimulatedRateLimit ? (
-              <button
-                type="button"
-                className="btn-primary sim-enable-btn"
-                onClick={() => {
-                  toggleRateLimitSimulation(true);
-                  setShowSimModal(false);
-                }}
-              >
-                Activate Rate Limit Simulation (0/60)
-              </button>
-            ) : (
+          <form onSubmit={handleSaveToken} className="token-form-row">
+            <input
+              type="password"
+              className="token-input"
+              placeholder="Paste ghp_... or github_pat_..."
+              value={tokenInput}
+              onChange={(e) => setTokenInput(e.target.value)}
+              autoComplete="off"
+            />
+            <button type="submit" className="btn-primary sim-enable-btn" disabled={saving}>
+              {saving ? 'Checking...' : 'Save & Verify'}
+            </button>
+            {hasToken && (
               <button
                 type="button"
                 className="btn-secondary sim-disable-btn"
-                onClick={() => {
-                  toggleRateLimitSimulation(false);
-                  setShowSimModal(false);
-                }}
+                onClick={() => { removeGithubToken(); setShowTokenBox(false); addToast('Token removed.', 'info'); }}
               >
-                Reset to Real API Quota
+                Remove
               </button>
             )}
-          </div>
+          </form>
         </div>
       )}
     </div>

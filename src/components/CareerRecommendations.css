@@ -1,0 +1,187 @@
+/* CareerRecommendations.css */
+
+.career-section {
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.career-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.career-level-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.career-level-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  background: var(--accent-glow);
+  border: 1px solid rgba(88, 166, 255, 0.3);
+  padding: 0.2rem 0.65rem;
+  border-radius: 50px;
+}
+
+.career-level-detail {
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+}
+
+.career-resume-btn {
+  border-radius: 50px !important;
+  padding: 0.45rem 1rem !important;
+  font-size: 0.82rem !important;
+}
+
+.career-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.career-role-card {
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-sm);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: var(--transition);
+}
+
+.career-role-card:hover {
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+}
+
+.career-top-match {
+  border-color: rgba(88, 166, 255, 0.45);
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+.career-role-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.career-role-icon {
+  font-size: 1.5rem;
+}
+
+.career-badges-group {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.career-fit-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  padding: 0.18rem 0.5rem;
+  border-radius: 50px;
+}
+
+.career-match-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-secondary);
+  background: rgba(63, 185, 80, 0.14);
+  border: 1px solid rgba(63, 185, 80, 0.35);
+  padding: 0.18rem 0.55rem;
+  border-radius: 50px;
+}
+
+.career-role-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.career-role-reason {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.career-skills-block,
+.career-growth-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.career-block-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.career-skills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.career-skill-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.18rem 0.52rem;
+  border-radius: 20px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--accent-primary);
+}
+
+.career-growth-pill {
+  font-size: 0.71rem;
+  font-weight: 500;
+  padding: 0.18rem 0.52rem;
+  border-radius: 20px;
+  background: rgba(210, 153, 34, 0.1);
+  border: 1px solid rgba(210, 153, 34, 0.3);
+  color: var(--warning-color);
+}
+
+.career-card-cta {
+  margin-top: 0.35rem;
+  background: none;
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+  text-align: center;
+}
+
+.career-card-cta:hover {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .career-grid {
+    grid-template-columns: 1fr;
+  }
+}

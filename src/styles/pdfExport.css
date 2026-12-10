@@ -1,0 +1,296 @@
+/* pdfExport.css — Print & PDF export stylesheet ensuring high contrast,
+   clean white background, readable dark typography, and zero dark/dimming overlays. */
+
+/* Base container in PDF mode */
+.pdf-export-mode {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #0f172a !important;
+  padding: 24px 28px !important;
+  margin: 0 auto !important;
+  max-width: 900px !important;
+  width: 900px !important;
+  box-sizing: border-box !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* Force light theme CSS variables within PDF export container */
+.pdf-export-mode,
+.pdf-export-mode * {
+  --bg-primary: #ffffff !important;
+  --bg-secondary: #f8fafc !important;
+  --bg-gradient: #ffffff !important;
+  --glass-bg: #ffffff !important;
+  --glass-border: #cbd5e1 !important;
+  --glass-shadow: rgba(0, 0, 0, 0.05) !important;
+  --text-primary: #0f172a !important;
+  --text-secondary: #334155 !important;
+  --text-muted: #64748b !important;
+  --chart-card-bg: #ffffff !important;
+  --input-bg: #f8fafc !important;
+  --input-border: #cbd5e1 !important;
+  --accent-primary: #0969da !important;
+  --accent-glow: rgba(9, 105, 218, 0.1) !important;
+
+  /* Kill all CSS animations and transitions that cause fading or mid-flight opacities */
+  animation: none !important;
+  transition: none !important;
+  opacity: 1 !important;
+}
+
+/* Turn glassmorphic cards into solid, crisp white cards with clear borders */
+.pdf-export-mode .glass-card,
+.pdf-export-mode .profile-card,
+.pdf-export-mode .stat-card,
+.pdf-export-mode .chart-card,
+.pdf-export-mode .timeline-card,
+.pdf-export-mode .repo-card,
+.pdf-export-mode .recent-section,
+.pdf-export-mode .profile-compare-card,
+.pdf-export-mode .metrics-compare-section,
+.pdf-export-mode .lang-col,
+.pdf-export-mode .career-section,
+.pdf-export-mode .career-role-card,
+.pdf-export-mode .resume-sheet,
+.pdf-export-mode .resume-impact-box,
+.pdf-export-mode .resume-project-item {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
+  color: #0f172a !important;
+  transform: none !important;
+}
+
+/* Remove decorative blurred glow pseudo-elements that cause rendering artifacts */
+.pdf-export-mode .stat-card::before,
+.pdf-export-mode *::before,
+.pdf-export-mode *::after {
+  filter: none !important;
+}
+.pdf-export-mode .stat-card::before {
+  display: none !important;
+}
+
+/* Hide interactive UI elements, toolbars, buttons, and navigation from exported report */
+.pdf-export-mode .header,
+.pdf-export-mode .dashboard-toolbar,
+.pdf-export-mode .compare-actions-bar,
+.pdf-export-mode .compare-form,
+.pdf-export-mode .compare-presets,
+.pdf-export-mode .compare-vs-badge,
+.pdf-export-mode .rate-limit-wrapper,
+.pdf-export-mode .recent-section,
+.pdf-export-mode .search-section,
+.pdf-export-mode .repo-card-actions,
+.pdf-export-mode .repo-header-actions,
+.pdf-export-mode .profile-github-btn,
+.pdf-export-mode .profile-link-btn,
+.pdf-export-mode .pagination-bar,
+.pdf-export-mode .infinite-load-more,
+.pdf-export-mode button,
+.pdf-export-mode a.btn-primary,
+.pdf-export-mode a.btn-secondary {
+  display: none !important;
+}
+
+/* Headings and titles — Deep contrast dark navy */
+.pdf-export-mode h1,
+.pdf-export-mode h2,
+.pdf-export-mode h3,
+.pdf-export-mode h4,
+.pdf-export-mode .profile-name,
+.pdf-export-mode .repo-name,
+.pdf-export-mode .compare-name,
+.pdf-export-mode .section-title,
+.pdf-export-mode .stat-card-value {
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+  background: none !important;
+  text-shadow: none !important;
+}
+
+/* Text and Labels */
+.pdf-export-mode p,
+.pdf-export-mode .profile-bio,
+.pdf-export-mode .repo-description,
+.pdf-export-mode .compare-bio,
+.pdf-export-mode .stat-card-label,
+.pdf-export-mode .stat-label,
+.pdf-export-mode .meta-label,
+.pdf-export-mode .profile-detail,
+.pdf-export-mode .compare-meta,
+.pdf-export-mode .repo-dates,
+.pdf-export-mode .metric-name {
+  color: #334155 !important;
+}
+
+.pdf-export-mode .profile-username,
+.pdf-export-mode .compare-handle {
+  color: #0969da !important;
+}
+
+/* Profile Card Styling in PDF */
+.pdf-export-mode .profile-avatar {
+  border: 3px solid #0969da !important;
+  box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.15) !important;
+}
+
+.pdf-export-mode .profile-stats {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  padding: 8px 16px !important;
+}
+
+.pdf-export-mode .profile-stat .stat-value {
+  color: #0f172a !important;
+}
+
+.pdf-export-mode .profile-stat .stat-label {
+  color: #64748b !important;
+}
+
+.pdf-export-mode .profile-stat-divider {
+  background: #cbd5e1 !important;
+}
+
+/* Stats Cards in PDF */
+.pdf-export-mode .stat-card {
+  padding: 1rem 1.25rem !important;
+}
+
+.pdf-export-mode .stat-card-value {
+  font-size: 1.75rem !important;
+}
+
+.pdf-export-mode .stat-card-bar {
+  opacity: 1 !important;
+}
+
+/* Charts Card in PDF */
+.pdf-export-mode .chart-card,
+.pdf-export-mode .timeline-card {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  padding: 1.25rem 1.5rem !important;
+}
+
+.pdf-export-mode .doughnut-wrapper,
+.pdf-export-mode .bar-wrapper,
+.pdf-export-mode .timeline-wrapper,
+.pdf-export-mode .compare-chart-wrapper {
+  background: #ffffff !important;
+}
+
+/* Top Repositories in PDF */
+.pdf-export-mode .repos-grid {
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 1rem !important;
+}
+
+.pdf-export-mode .repo-card {
+  padding: 1rem 1.25rem !important;
+  min-height: auto !important;
+}
+
+.pdf-export-mode .repo-stars {
+  background: #fef9c3 !important;
+  color: #854d0e !important;
+  border: 1px solid #fde047 !important;
+}
+
+.pdf-export-mode .repo-forks {
+  color: #475569 !important;
+}
+
+/* Language distribution section */
+.pdf-export-mode .lang-bar {
+  border: 1px solid #e2e8f0 !important;
+}
+
+.pdf-export-mode .lang-item {
+  color: #334155 !important;
+}
+
+/* Comparison Page PDF Styles */
+.pdf-export-mode .compare-profiles-row {
+  grid-template-columns: 1fr 1fr !important;
+  gap: 1rem !important;
+}
+
+.pdf-export-mode .metric-row {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  padding: 0.6rem 1rem !important;
+}
+
+.pdf-export-mode .metric-val {
+  color: #334155 !important;
+}
+
+.pdf-export-mode .metric-higher {
+  color: #0969da !important;
+  font-weight: 800 !important;
+}
+
+.pdf-export-mode .higher-pill {
+  background: #e0f2fe !important;
+  color: #0284c7 !important;
+  border-color: #bae6fd !important;
+}
+
+.pdf-export-mode .lang-tag-item {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+/* Dedicated Report Header Banner added during capture */
+.pdf-report-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 2px solid #0969da;
+}
+
+.pdf-report-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pdf-report-logo {
+  font-size: 1.5rem;
+}
+
+.pdf-report-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #0969da;
+  letter-spacing: -0.02em;
+}
+
+.pdf-report-meta {
+  text-align: right;
+  font-size: 0.8rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+/* Dedicated Report Footer added during capture */
+.pdf-report-footer {
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: #64748b;
+}

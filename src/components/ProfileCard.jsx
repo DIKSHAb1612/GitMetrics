@@ -1,5 +1,6 @@
 // ProfileCard.jsx — Displays the GitHub user's profile info
 
+import { onAvatarError } from '../data/fallbackProfiles';
 import './ProfileCard.css';
 
 function ProfileCard({ user }) {
@@ -26,6 +27,7 @@ function ProfileCard({ user }) {
           alt={`${user.login}'s avatar`}
           className="profile-avatar"
           loading="lazy"
+          onError={(e) => onAvatarError(e, user.login)}
         />
         <a
           href={user.html_url}

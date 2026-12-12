@@ -1,71 +1,45 @@
-// Header.jsx — Top navigation bar with routing links, brand title, and theme toggle
+// Header.jsx — Sticky navigation bar with routing links and theme toggle
 
 import { Link, NavLink } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
+import { useGithub } from '../context/GithubContext';
 import './Header.css';
 
-function Header({ isDark: propIsDark, onToggleTheme: propToggleTheme }) {
-  // Support either props or Context API (Context API preferred for Eval 2)
-  const themeContext = useTheme();
-  const isDark = propIsDark !== undefined ? propIsDark : themeContext.isDark;
-  const toggleTheme = propToggleTheme || themeContext.toggleTheme;
+const NAV_ITEMS = [
+  { to: '/', label: 'Dashboard', end: true },
+  { to: '/repositories', label: 'Repositories' },
+  { to: '/compare', label: 'Compare' },
+  { to: '/register', label: 'Register' },
+  { to: '/about', label: 'About' },
+];
+
+function Header() {
+  const { isDark, toggleTheme } = useTheme();
+  const { resetSearch } = useGithub();
 
   return (
     <header className="header">
       <div className="header-inner">
-        {/* App Logo & Title */}
-        <Link to="/" className="header-brand" aria-label="GitMetrics Home">
+        <Link to="/" className="header-brand" onClick={resetSearch} aria-label="GitMetrics Home">
           <span className="brand-icon">⚡</span>
           <span className="brand-name">GitMetrics</span>
         </Link>
 
-        {/* Navigation Links (Topic A) */}
         <nav className="header-nav" aria-label="Main Navigation">
-          <NavLink
-            to="/"
-            end
-            className={({ isActive }) =>
-              `nav-link ${isActive ? 'nav-link-active' : ''}`
-            }
-          >
-            Dashboard
-          </NavLink>
-          <NavLink
-            to="/repositories"
-            className={({ isActive }) =>
-              `nav-link ${isActive ? 'nav-link-active' : ''}`
-            }
-          >
-            Repositories
-          </NavLink>
-          <NavLink
-            to="/compare"
-            className={({ isActive }) =>
-              `nav-link ${isActive ? 'nav-link-active' : ''}`
-            }
-          >
-            Compare
-          </NavLink>
-          <NavLink
-            to="/register"
-            className={({ isActive }) =>
-              `nav-link ${isActive ? 'nav-link-active' : ''}`
-            }
-          >
-            Register
-          </NavLink>
-          <NavLink
-            to="/about"
-            className={({ isActive }) =>
-              `nav-link ${isActive ? 'nav-link-active' : ''}`
-            }
-          >
-            About
-          </NavLink>
+          {NAV_ITEMS.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) => `nav-link ${isActive ? 'nav-link-active' : ''}`}
+            >
+              {item.label}
+            </NavLink>
+          ))}
         </nav>
 
-        {/* Theme Toggle Button */}
         <button
+          type="button"
           className="theme-toggle"
           onClick={toggleTheme}
           title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
